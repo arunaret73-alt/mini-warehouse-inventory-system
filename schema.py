@@ -1,15 +1,22 @@
 from pydantic import BaseModel, ConfigDict
 
 
-class BookBase(BaseModel):
-    title: str
-    author: str
-    year: int
-    available: bool = True
+class WarehouseBase(BaseModel):
+    name: str
+    code: str
+    location: int
 
 
-class BookCreate(BookBase):
-    pass
+class WarehouseCreate(WarehouseBase):
+    name: str
+    code: str
+    location: int
+
+
+class WarehouseResponse(WarehouseBase):
+    id: int
+
+    model_config = ConfigDict(from_attributes=True)
 
 
 class BookUpdate(BaseModel):
@@ -17,9 +24,3 @@ class BookUpdate(BaseModel):
     author: str
     year: int
     available: bool
-
-
-class BookResponse(BookBase):
-    id: int
-
-    model_config = ConfigDict(from_attributes=True)
