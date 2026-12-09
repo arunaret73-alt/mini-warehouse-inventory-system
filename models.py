@@ -2,7 +2,7 @@ from sqlalchemy import Boolean, Column, Integer, String, Numeric, ForeignKey, Un
 from database import Base
 
 
-class warehouse(Base):
+class Warehouse(Base):
     __tablename__ = "warehouses"
 
     id = Column(Integer, primary_key=True, index=True)
@@ -10,7 +10,7 @@ class warehouse(Base):
     code = Column(String(20), unique=True, nullable=False)
     location = Column(Integer, nullable=True)
 
-class product(Base):
+class Product(Base):
     __tablename__ = "products"
 
     id = Column(Integer, primary_key=True, index=True)
@@ -18,7 +18,7 @@ class product(Base):
     sku = Column(String(50), unique=True, nullable=False)
     selling_price = Column(Numeric(10, 2), nullable=False)
 
-class warehouse_stock(Base):
+class Warehouse_stock(Base):
     __tablename__ = "warehouse_stocks"
 
     id = Column(Integer, primary_key=True, index=True)
@@ -30,7 +30,7 @@ class warehouse_stock(Base):
         CheckConstraint("quantity >= 0")
     )
 
-class stock_log(Base):
+class Stock_log(Base):
     __tablename__ = "stock_logs"
 
     id = Column(Integer, primary_key=True, index=True)
